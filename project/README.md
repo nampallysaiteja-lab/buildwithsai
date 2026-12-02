@@ -21,18 +21,13 @@ Saiteja_Nampally_Resume.pdf   résumé served by the "Download résumé" buttons
   ```
 - Company logos are in `assets/logos/`.
 
-## Contact form (Netlify Forms)
+## Contact form (Web3Forms)
 
-The contact form saves every message to Netlify. It only works once the site is **hosted on Netlify**. When you open the file locally, it shows an "email me instead" fallback.
+The contact form sends each message to your email through [Web3Forms](https://web3forms.com). It works on any host, including GitHub Pages, and also when the page is opened locally.
 
-**One-time setup after your first deploy:**
-1. In Netlify, open your site → **Forms** → click **Enable form detection**.
-2. **Redeploy** (drag the folder onto the Deploys page again) so Netlify picks up the `contact` form.
-3. Optional: to get an email for each message, go to **Site configuration → Notifications → Emails and webhooks → Add notification → Form submission notification**.
+**One-time setup:** get an access key at web3forms.com and paste it into the `access_key` hidden input in `index.html` (replace `YOUR_ACCESS_KEY_HERE`). The key is meant to be public, so it is safe to commit.
 
-**Reading messages:** Netlify → your site → **Forms** → **contact**. Each entry shows name, email, company, reason, message and the time it was sent. Spam is filtered into a separate tab, and you can export everything as CSV.
-
-The free plan includes 100 submissions per month.
+**Reading messages:** they arrive in your inbox with the subject "New message from buildwithsai.com". Check your spam folder the first time. Spam bots are filtered by the hidden `botcheck` field.
 
 ## Preview locally
 

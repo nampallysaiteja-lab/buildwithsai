@@ -434,12 +434,13 @@
           </ul>
         </div>
 
-        <!-- Netlify Forms: submissions appear in Netlify → your site → Forms → "contact" -->
-        <form class="contact-form" name="contact" method="POST" action="/thanks.html"
-              data-netlify="true" netlify-honeypot="company_website" novalidate>
-          <input type="hidden" name="form-name" value="contact" />
+        <!-- Web3Forms: submissions are emailed to the address tied to the access key -->
+        <form class="contact-form" name="contact" method="POST" action="https://api.web3forms.com/submit" novalidate>
+          <input type="hidden" name="access_key" value="7d0078c9-327a-47a7-99c1-618ef98dce73" />
+          <input type="hidden" name="subject" value="New message from buildwithsai.com" />
+          <input type="hidden" name="from_name" value="buildwithsai.com" />
           <p class="hp" aria-hidden="true">
-            <label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+            <label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
           </p>
 
           <div class="form-row">

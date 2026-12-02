@@ -73,7 +73,7 @@ copyBtn.addEventListener("click", async () => {
   }
 });
 
-// ---------- Contact form (Netlify Forms) ----------
+// ---------- Contact form (Web3Forms) ----------
 const form = document.querySelector(".contact-form");
 const success = document.querySelector(".form-success");
 if (form) {
@@ -126,12 +126,13 @@ if (form) {
     btnLabel.textContent = "Sending…";
 
     try {
-      const res = await fetch("/", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(new FormData(form)).toString(),
+        headers: { "Accept": "application/json" },
+        body: new FormData(form),
       });
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || "HTTP " + res.status);
 
       success.querySelector(".success-email").textContent = form.elements.email.value.trim();
       form.reset();
