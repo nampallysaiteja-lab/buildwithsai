@@ -1,0 +1,249 @@
+/* =========================================================
+   FX layer: data-engineering motion + colour
+   Everything here is decoration. Remove fx.css + fx.js to
+   return to the plain site.
+   ========================================================= */
+:root {
+  --c1: #22d3ee;  /* cyan   – sources / platform   */
+  --c2: #a78bfa;  /* violet – ingest / metrics      */
+  --c3: #f472b6;  /* pink   – process / experience  */
+  --c4: #fbbf24;  /* amber  – store / stack         */
+  --c5: #34d399;  /* green  – serve / contact       */
+  --sec: var(--c1);
+  --rainbow: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5));
+}
+[data-theme="light"] {
+  --c1: #0891b2;
+  --c2: #7c3aed;
+  --c3: #db2777;
+  --c4: #d97706;
+  --c5: #059669;
+}
+
+/* Each section owns a colour, like a pipeline stage */
+#top        { --sec: var(--c1); }
+#platform   { --sec: var(--c1); }
+#metrics    { --sec: var(--c2); }
+#experience { --sec: var(--c3); }
+#stack      { --sec: var(--c4); }
+#contact    { --sec: var(--c5); }
+
+/* ---------- Scroll progress: a rainbow "job progress" bar ---------- */
+.fx-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 40;
+  background: var(--rainbow);
+  transform-origin: left; transform: scaleX(0);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--c2) 60%, transparent);
+  pointer-events: none;
+}
+
+/* ---------- Background: packets travelling along the grid ---------- */
+.fx-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+
+/* ---------- Hero colour ---------- */
+.hero h1 {
+  background: linear-gradient(100deg, var(--text) 10%, var(--c1) 35%, var(--c2) 55%, var(--c3) 75%, var(--text) 95%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: fx-sheen 9s ease-in-out infinite alternate;
+}
+@keyframes fx-sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.hl { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--c3) 35%, transparent) 62%); }
+.kicker-tag { background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 16%, transparent), color-mix(in srgb, var(--c2) 16%, transparent)); }
+
+.btn-primary {
+  background: linear-gradient(100deg, var(--c1), var(--c2), var(--c1));
+  background-size: 200% 100%; border-color: transparent;
+  transition: background-position 0.5s ease, transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover { background-position: 100% 0; }
+
+/* ---------- Nav: active link takes the section's colour ---------- */
+.nav-links a[href="#platform"]   { --sec: var(--c1); }
+.nav-links a[href="#metrics"]    { --sec: var(--c2); }
+.nav-links a[href="#experience"] { --sec: var(--c3); }
+.nav-links a[href="#stack"]      { --sec: var(--c4); }
+.nav-links a[href="#contact"]    { --sec: var(--c5); }
+.nav-links a { transition: color 0.25s; }
+.nav-links a:hover, .nav-links a.active { color: var(--sec); }
+.nav-links a.active::after { background: var(--sec); box-shadow: 0 0 10px var(--sec); }
+
+/* ---------- Sections load like a batch job ---------- */
+.section { position: relative; }
+.section-tag { color: var(--sec); }
+.section-head h2 {
+  background: linear-gradient(90deg, var(--text) 55%, var(--sec));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* override the old whole-section fade with a staggered one */
+.js .reveal { opacity: 1; transform: none; }
+.js .reveal > * {
+  opacity: 0; transform: translateY(22px); filter: blur(5px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 120ms + 150ms),
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 120ms + 150ms),
+    filter 0.7s ease calc(var(--i, 0) * 120ms + 150ms);
+}
+.js .reveal.visible > * { opacity: 1; transform: none; filter: none; }
+
+/* section tag types itself out, with a cursor */
+.js .reveal .section-tag { display: inline-block; clip-path: inset(0 100% 0 0); }
+.js .reveal.visible .section-tag { animation: fx-type 0.7s steps(var(--n, 18)) 0.15s forwards; }
+.js .reveal.visible .section-tag::after {
+  content: "▍"; margin-left: 2px; color: var(--sec);
+  animation: blink 1s step-end 5 forwards;
+}
+@keyframes fx-type { to { clip-path: inset(0 0 0 0); } }
+
+/* top "load" line and a light beam scanning the section */
+.js .reveal::before {
+  content: ""; position: absolute; top: 0; left: 1.25rem; right: 1.25rem; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--sec), transparent);
+  transform: scaleX(0); opacity: 0; pointer-events: none;
+}
+.js .reveal.visible::before { animation: fx-line 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+@keyframes fx-line { 0% { transform: scaleX(0); opacity: 1; } 60% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0.25; } }
+
+.js .reveal.visible::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sec) 14%, transparent), transparent) no-repeat;
+  background-size: 30% 100%;
+  animation: fx-scan 1.3s ease-out forwards;
+}
+@keyframes fx-scan {
+  from { background-position: -60% 0; opacity: 1; }
+  80%  { opacity: 1; }
+  to   { background-position: 160% 0; opacity: 0; }
+}
+
+/* ---------- Pipeline stages: each stage its own colour ---------- */
+#st-sources, #sp-sources { --accent: var(--c1); }
+#st-ingest,  #sp-ingest  { --accent: var(--c2); }
+#st-process, #sp-process { --accent: var(--c3); }
+#st-store,   #sp-store   { --accent: var(--c4); }
+#st-serve,   #sp-serve   { --accent: var(--c5); }
+.stage, .stage-panel, .tile, .run-tab, .run-panel { --accent-soft: color-mix(in srgb, var(--accent) 13%, transparent); }
+.stage[aria-selected="true"] .stage-icon { box-shadow: 0 0 0 4px var(--accent-soft); animation: fx-ping 0.6s ease-out; }
+@keyframes fx-ping { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } to { box-shadow: 0 0 0 4px var(--accent-soft); } }
+.stage.fx-passed .stage-num { color: var(--accent); }
+.stage.fx-passed .stage-num::after { content: " ✓"; }
+
+.pipeline .flow:nth-of-type(1) { --accent: var(--c2); }
+.pipeline .flow:nth-of-type(2) { --accent: var(--c3); }
+.pipeline .flow:nth-of-type(3) { --accent: var(--c4); }
+.pipeline .flow:nth-of-type(4) { --accent: var(--c5); }
+
+/* a glowing packet runs down the pipe to the selected stage */
+.flow::before {
+  content: ""; position: absolute; top: 50%; left: 0;
+  width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 12px 3px var(--accent); opacity: 0;
+}
+.flow.fx-run::before { animation: fx-packet 0.42s ease-in var(--d, 0ms) both; }
+@keyframes fx-packet {
+  0% { left: 0; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { left: 100%; opacity: 0; }
+}
+
+.stage-panel, .run-panel { border-top: 2px solid var(--accent); animation: fx-wipe 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes fx-wipe {
+  from { clip-path: inset(0 100% 0 0 round var(--radius)); opacity: 0.3; }
+  to   { clip-path: inset(0 0 0 0 round var(--radius)); opacity: 1; }
+}
+
+/* ---------- Metrics: each tile its own colour ---------- */
+.dash .tile:nth-child(1) { --accent: var(--c1); --accent-2: var(--c2); }
+.dash .tile:nth-child(2) { --accent: var(--c2); --accent-2: var(--c3); }
+.dash .tile:nth-child(3) { --accent: var(--c5); --accent-2: var(--c1); }
+.dash .tile:nth-child(4) { --accent: var(--c3); --accent-2: var(--c4); }
+.dash .tile:nth-child(5) { --accent: var(--c4); --accent-2: var(--c3); }
+.dash .tile:nth-child(6) { --accent: var(--c1); --accent-2: var(--c5); }
+.tile { border-top: 2px solid var(--accent); transition: border-color 0.2s, transform 0.25s, box-shadow 0.25s; }
+.tile:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -18px var(--accent); }
+.tile-value span { color: var(--accent); }
+.js .spark { clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s; }
+.js .visible .spark { clip-path: inset(0 0 0 0); }
+
+/* ---------- Experience: each employer its own colour ---------- */
+#rt-reach, #rp-reach { --accent: var(--c3); }
+#rt-cvs,   #rp-cvs   { --accent: var(--c2); }
+#rt-wipro, #rp-wipro { --accent: var(--c1); }
+
+/* ---------- Stack: rows stream in like query results ---------- */
+.tbl { transition: transform 0.25s, box-shadow 0.25s; }
+.tbl:nth-child(5n+1) { --accent: var(--c1); }
+.tbl:nth-child(5n+2) { --accent: var(--c2); }
+.tbl:nth-child(5n+3) { --accent: var(--c3); }
+.tbl:nth-child(5n+4) { --accent: var(--c4); }
+.tbl:nth-child(5n+5) { --accent: var(--c5); }
+.tbl { border-top: 2px solid var(--accent); }
+.tbl:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -20px var(--accent); }
+.js .reveal .tbl li { opacity: 0; transform: translateX(-8px); }
+.js .reveal.visible .tbl li {
+  opacity: 1; transform: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition-delay: calc(500ms + var(--t, 0) * 90ms + var(--r, 0) * 55ms);
+}
+
+/* ---------- Run HUD: shows on every in-page jump ---------- */
+.fx-hud {
+  position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 45;
+  width: min(340px, calc(100vw - 2.5rem));
+  padding: 0.85rem 1rem 0.9rem;
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong); border-left: 3px solid var(--sec);
+  border-radius: 12px; box-shadow: var(--shadow);
+  font-size: 0.74rem; line-height: 1.5; color: var(--muted);
+  opacity: 0; transform: translateY(16px) scale(0.98); pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.fx-hud.show { opacity: 1; transform: none; }
+.fx-cmd { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fx-cmd .p { color: var(--sec); }
+.fx-cmd b { color: var(--sec); font-weight: 600; }
+.fx-steps { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.45rem; }
+.fx-steps span { color: var(--dim); transition: color 0.2s; }
+.fx-steps i { flex: 1; height: 1px; background: var(--border-strong); }
+.fx-hud.show .fx-steps span { animation: fx-step 0.2s forwards; }
+.fx-hud.show .fx-steps span:nth-of-type(1) { animation-delay: 0.05s; color: var(--c1); }
+.fx-hud.show .fx-steps span:nth-of-type(2) { animation-delay: 0.35s; }
+.fx-hud.show .fx-steps span:nth-of-type(3) { animation-delay: 0.65s; }
+@keyframes fx-step { to { color: var(--sec); } }
+.fx-meter { height: 5px; margin-top: 0.55rem; border-radius: 99px; background: var(--panel-2); overflow: hidden; }
+.fx-meter span { display: block; height: 100%; width: 100%; background: var(--rainbow); transform-origin: left; transform: scaleX(0); }
+.fx-hud.show .fx-meter span { animation: fx-fill 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+@keyframes fx-fill { to { transform: scaleX(1); } }
+.fx-res { margin-top: 0.45rem; min-height: 1.1em; color: var(--c5); }
+
+/* ---------- Click: a burst of data packets ---------- */
+.fx-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.fx-bit {
+  position: absolute; left: 0; top: 0;
+  font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap;
+  will-change: transform, opacity;
+}
+.fx-bit.sq { width: 6px; height: 6px; border-radius: 2px; }
+.fx-ring {
+  position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  border-radius: 50%; border: 2px solid; will-change: transform, opacity;
+}
+
+/* ---------- Mobile: vertical pipeline ---------- */
+@media (max-width: 860px) {
+  .flow::before { left: 50%; top: 0; margin: -4.5px 0 0 -4.5px; }
+  .flow.fx-run::before { animation-name: fx-packet-v; }
+  @keyframes fx-packet-v {
+    0% { top: 0; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { top: 100%; opacity: 0; }
+  }
+  .fx-hud { left: 0.75rem; bottom: 0.75rem; }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal > *, .js .reveal .tbl li { opacity: 1; transform: none; filter: none; }
+  .js .reveal .section-tag, .js .spark { clip-path: none; }
+  .js .reveal.visible .section-tag::after, .js .reveal::before, .js .reveal.visible::after { display: none; }
+  .fx-progress { box-shadow: none; }
+}
