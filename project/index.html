@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saiteja Nampally | Senior Data Engineer</title>
+  <meta name="description" content="Saiteja Nampally is a Senior Data Engineer in Dallas, TX who builds cloud data platforms, batch and streaming pipelines, and lakehouses on AWS, Azure and GCP." />
+  <meta name="author" content="Saiteja Nampally" />
+  <meta name="theme-color" content="#070b12" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Saiteja Nampally | Senior Data Engineer" />
+  <meta property="og:description" content="Cloud data platforms, ETL/ELT, streaming and analytics on AWS, Azure and GCP." />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo mono" aria-label="Saiteja Nampally, home">
+        <span class="logo-brace">{</span>saiteja<span class="logo-dot">.</span>data<span class="logo-brace">}</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#platform">Platform</a>
+        <a href="#metrics">Impact</a>
+        <a href="#experience">Experience</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="status-pill mono"><span class="pulse"></span>Open to roles</span>
+        <button class="icon-btn theme-toggle" aria-label="Switch between light and dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero container" id="top">
+      <div class="hero-copy">
+        <p class="kicker mono"><span class="kicker-tag">SENIOR DATA ENGINEER</span> Dallas, TX</p>
+        <h1>Saiteja Nampally</h1>
+        <p class="tagline">I build data pipelines that move <span class="hl">terabytes reliably</span>, from raw sources to the dashboards people use to decide.</p>
+        <p class="lead">5+ years building batch and streaming platforms, lakehouses and warehouses across healthcare, enterprise and sales analytics.</p>
+
+        <div class="hero-actions">
+          <a href="Saiteja_Nampally_Resume.pdf" class="btn btn-primary" download="Saiteja_Nampally_Resume.pdf">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+            Download résumé
+          </a>
+          <a href="#contact" class="btn btn-ghost">Contact me</a>
+        </div>
+
+        <ul class="clouds mono" aria-label="Cloud platforms">
+          <li><span class="c-dot aws"></span>AWS</li>
+          <li><span class="c-dot azure"></span>Azure</li>
+          <li><span class="c-dot gcp"></span>GCP</li>
+        </ul>
+
+        <div class="worked">
+          <p class="worked-label mono">Built data platforms at</p>
+          <ul class="logo-row">
+            <li><span class="logo-tile"><img src="assets/logos/sleepcountry.svg" alt="" width="28" height="28" /></span>Sleep Country Canada</li>
+            <li><span class="logo-tile"><img src="assets/logos/cvs.svg" alt="" width="28" height="28" /></span>CVS Health</li>
+            <li><span class="logo-tile"><img src="assets/logos/wipro.png" alt="" width="34" height="26" /></span>Wipro</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Terminal: career as a DAG run -->
+      <div class="terminal" role="img" aria-label="A data-pipeline run log summarising my career: Wipro and CVS Health completed successfully, Sleep Country Canada currently running, next role queued.">
+        <div class="term-bar">
+          <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+          <span class="term-title mono">airflow · dag: career_pipeline</span>
+        </div>
+        <div class="term-body mono" aria-hidden="true">
+          <p class="ln"><span class="prompt">$</span> airflow dags trigger career_pipeline</p>
+          <p class="ln dim">[2020-04-01] DAG run started · owner=saiteja</p>
+          <p class="ln"><span class="ok">✓ success</span> <span class="task">ingest_wipro</span><span class="meta">AWS · Redshift · Glue</span></p>
+          <p class="ln"><span class="ok">✓ success</span> <span class="task">ms_computer_science</span><span class="meta">Univ. of Bridgeport</span></p>
+          <p class="ln"><span class="ok">✓ success</span> <span class="task">transform_cvs_health</span><span class="meta">GCP · BigQuery · Spark</span></p>
+          <p class="ln"><span class="run">▶ running</span> <span class="task">serve_sleep_country</span><span class="meta">Azure · Databricks</span></p>
+          <p class="ln"><span class="queued">○ queued</span>  <span class="task">next_role</span><span class="meta">your team?</span></p>
+          <p class="ln dim">rows_processed=50M+/day  uptime=99.9%<span class="cursor">▌</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLATFORM / PIPELINE ============ -->
+    <section id="platform" class="section container">
+      <header class="section-head">
+        <p class="section-tag mono">01 · ARCHITECTURE</p>
+        <h2>How I build data platforms</h2>
+        <p class="section-sub">Every pipeline I own follows the same path. Select a stage to see what I do there.</p>
+      </header>
+
+      <div class="pipeline" role="tablist" aria-label="Pipeline stages">
+        <button class="stage" role="tab" id="st-sources" aria-controls="sp-sources" aria-selected="true">
+          <span class="stage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-6M4.5 11.5v6c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-6"/></svg>
+          </span>
+          <span class="stage-num mono">01</span><span class="stage-name">Sources</span>
+        </button>
+        <span class="flow" aria-hidden="true"></span>
+        <button class="stage" role="tab" id="st-ingest" aria-controls="sp-ingest" aria-selected="false" tabindex="-1">
+          <span class="stage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13m0 0-4-4m4 4-4 4M20 5v14"/></svg>
+          </span>
+          <span class="stage-num mono">02</span><span class="stage-name">Ingest</span>
+        </button>
+        <span class="flow" aria-hidden="true"></span>
+        <button class="stage" role="tab" id="st-process" aria-controls="sp-process" aria-selected="false" tabindex="-1">
+          <span class="stage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          </span>
+          <span class="stage-num mono">03</span><span class="stage-name">Process</span>
+        </button>
+        <span class="flow" aria-hidden="true"></span>
+        <button class="stage" role="tab" id="st-store" aria-controls="sp-store" aria-selected="false" tabindex="-1">
+          <span class="stage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>
+          </span>
+          <span class="stage-num mono">04</span><span class="stage-name">Store &amp; Model</span>
+        </button>
+        <span class="flow" aria-hidden="true"></span>
+        <button class="stage" role="tab" id="st-serve" aria-controls="sp-serve" aria-selected="false" tabindex="-1">
+          <span class="stage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          </span>
+          <span class="stage-num mono">05</span><span class="stage-name">Serve</span>
+        </button>
+      </div>
+
+      <div class="stage-panels">
+        <article class="stage-panel" role="tabpanel" id="sp-sources" aria-labelledby="st-sources">
+          <div>
+            <h3>Connect every system of record</h3>
+            <p>I pull data from transactional databases, APIs, event streams and files, including <strong>15+ healthcare systems</strong> at CVS Health, in CSV, JSON and Parquet.</p>
+          </div>
+          <ul class="tags"><li>SQL Server</li><li>Oracle</li><li>PostgreSQL</li><li>MongoDB</li><li>REST APIs</li><li>Event streams</li></ul>
+        </article>
+        <article class="stage-panel" role="tabpanel" id="sp-ingest" aria-labelledby="st-ingest" hidden>
+          <div>
+            <h3>Batch and real-time ingestion</h3>
+            <p>I build metadata-driven batch loads and streaming ingestion. Moving to Event Hubs and Stream Analytics cut data latency from <strong>30 minutes to under 5</strong>.</p>
+          </div>
+          <ul class="tags"><li>Azure Data Factory</li><li>Event Hubs</li><li>AWS Glue</li><li>Lambda</li><li>GCP Dataflow</li></ul>
+        </article>
+        <article class="stage-panel" role="tabpanel" id="sp-process" aria-labelledby="st-process" hidden>
+          <div>
+            <h3>Distributed processing at scale</h3>
+            <p>I write Spark and PySpark jobs that handle <strong>10TB+ a day</strong> and <strong>50M+ records daily</strong>. Tuning cut pipeline execution time by <strong>40%</strong>.</p>
+          </div>
+          <ul class="tags"><li>Apache Spark</li><li>PySpark</li><li>Databricks</li><li>Dataproc</li><li>EMR</li><li>Apache Beam</li></ul>
+        </article>
+        <article class="stage-panel" role="tabpanel" id="sp-store" aria-labelledby="st-store" hidden>
+          <div>
+            <h3>Lakehouses and warehouses</h3>
+            <p>I design Star and Snowflake schemas with partitioning, clustering and distribution keys. These made queries <strong>45–70% faster</strong> and cut compute cost by up to <strong>30%</strong>.</p>
+          </div>
+          <ul class="tags"><li>ADLS</li><li>Synapse</li><li>BigQuery</li><li>Redshift</li><li>Snowflake</li><li>Delta Lake</li></ul>
+        </article>
+        <article class="stage-panel" role="tabpanel" id="sp-serve" aria-labelledby="st-serve" hidden>
+          <div>
+            <h3>Data people actually use</h3>
+            <p>I deliver <strong>200+ curated datasets</strong> and executive dashboards. One reporting turnaround dropped from <strong>6 hours to under 2</strong>.</p>
+          </div>
+          <ul class="tags"><li>Power BI</li><li>Looker</li><li>Tableau</li><li>Curated marts</li></ul>
+        </article>
+      </div>
+
+      <div class="crosscut">
+        <div><span class="cc-label mono">ORCHESTRATION</span><span>Airflow · Cloud Composer · ADF triggers</span></div>
+        <div><span class="cc-label mono">GOVERNANCE</span><span>Azure Purview · Glue Data Catalog · lineage &amp; data quality</span></div>
+        <div><span class="cc-label mono">CI/CD</span><span>Azure DevOps · GitHub Actions · Terraform · Docker</span></div>
+      </div>
+    </section>
+
+    <!-- ============ METRICS ============ -->
+    <section id="metrics" class="section container">
+      <header class="section-head">
+        <p class="section-tag mono">02 · OBSERVABILITY</p>
+        <h2>Production impact</h2>
+        <p class="section-sub">Measured results from pipelines I designed and run.</p>
+      </header>
+
+      <div class="dash">
+        <div class="tile">
+          <p class="tile-label mono">data_volume</p>
+          <p class="tile-value"><span data-count="10">10</span><small>TB+/day</small></p>
+          <p class="tile-note">Structured &amp; unstructured data processed on Dataproc</p>
+          <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,28 15,24 30,25 45,18 60,20 75,12 90,13 105,6 120,4"/></svg>
+        </div>
+        <div class="tile">
+          <p class="tile-label mono">throughput</p>
+          <p class="tile-value"><span data-count="50">50</span><small>M+ rec/day</small></p>
+          <p class="tile-note">ADF + Databricks pipelines at 94% data accuracy</p>
+          <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,26 15,22 30,23 45,16 60,17 75,14 90,9 105,10 120,5"/></svg>
+        </div>
+        <div class="tile">
+          <p class="tile-label mono">pipeline_uptime</p>
+          <p class="tile-value"><span data-count="99.9" data-decimals="1">99.9</span><small>%</small></p>
+          <p class="tile-note">Monitored with CloudWatch, SLAs and data contracts</p>
+          <svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,6 15,5 30,6 45,5 60,5 75,6 90,5 105,5 120,5"/></svg>
+        </div>
+
+        <div class="tile compare">
+          <p class="tile-label mono">streaming_latency</p>
+          <div class="bars">
+            <div class="bar-row"><span>before</span><div class="bar"><i style="--w:100%"></i></div><b>30 min</b></div>
+            <div class="bar-row after"><span>after</span><div class="bar"><i style="--w:16%"></i></div><b>&lt;5 min</b></div>
+          </div>
+          <p class="tile-note">Event Hubs + Stream Analytics</p>
+        </div>
+        <div class="tile compare">
+          <p class="tile-label mono">reporting_turnaround</p>
+          <div class="bars">
+            <div class="bar-row"><span>before</span><div class="bar"><i style="--w:100%"></i></div><b>6 h</b></div>
+            <div class="bar-row after"><span>after</span><div class="bar"><i style="--w:33%"></i></div><b>&lt;2 h</b></div>
+          </div>
+          <p class="tile-note">ADLS + Synapse consolidation</p>
+        </div>
+        <div class="tile compare">
+          <p class="tile-label mono">data_integration_time</p>
+          <div class="bars">
+            <div class="bar-row"><span>before</span><div class="bar"><i style="--w:100%"></i></div><b>100%</b></div>
+            <div class="bar-row after"><span>after</span><div class="bar"><i style="--w:40%"></i></div><b>−60%</b></div>
+          </div>
+          <p class="tile-note">Dataflow + Beam across 15+ systems</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section container">
+      <header class="section-head">
+        <p class="section-tag mono">03 · RUN HISTORY</p>
+        <h2>Experience</h2>
+      </header>
+
+      <div class="runs">
+        <div class="run-list" role="tablist" aria-label="Employers" aria-orientation="vertical">
+          <button class="run-tab" role="tab" id="rt-reach" aria-controls="rp-reach" aria-selected="true">
+            <span class="logo-tile run-logo"><img src="assets/logos/sleepcountry.svg" alt="" width="26" height="26" /></span>
+            <span class="badge running mono">RUNNING</span>
+            <span class="run-co">Sleep Country Canada</span>
+            <span class="run-date mono">2024 – now</span>
+          </button>
+          <button class="run-tab" role="tab" id="rt-cvs" aria-controls="rp-cvs" aria-selected="false" tabindex="-1">
+            <span class="logo-tile run-logo"><img src="assets/logos/cvs.svg" alt="" width="26" height="26" /></span>
+            <span class="badge success mono">SUCCESS</span>
+            <span class="run-co">CVS Health</span>
+            <span class="run-date mono">2023 – 2024</span>
+          </button>
+          <button class="run-tab" role="tab" id="rt-wipro" aria-controls="rp-wipro" aria-selected="false" tabindex="-1">
+            <span class="logo-tile run-logo"><img src="assets/logos/wipro.png" alt="" width="30" height="23" /></span>
+            <span class="badge success mono">SUCCESS</span>
+            <span class="run-co">Wipro</span>
+            <span class="run-date mono">2020 – 2022</span>
+          </button>
+        </div>
+
+        <div class="run-panels">
+          <article class="run-panel" role="tabpanel" id="rp-reach" aria-labelledby="rt-reach">
+            <header class="run-head">
+              <div class="run-id">
+                <span class="logo-tile lg"><img src="assets/logos/sleepcountry.svg" alt="Sleep Country Canada logo" width="34" height="34" /></span>
+                <div>
+                  <h3>Senior Data Engineer</h3>
+                  <p class="run-sub">Sleep Country Canada · <span class="mono">Feb 2024 – Present</span></p>
+                </div>
+              </div>
+              <span class="cloud-chip azure mono">Azure</span>
+            </header>
+            <ul class="points">
+              <li>Architected an Azure data platform that consolidates <strong>10TB+</strong> of customer and transaction data into ADLS and Synapse. Queries got <strong>35% faster</strong> and reporting went from <strong>6 hours to under 2</strong>.</li>
+              <li>Built ETL/ELT pipelines with ADF, Databricks (PySpark) and Azure SQL that process <strong>50M+ records daily</strong> with <strong>40% faster</strong> execution.</li>
+              <li>Delivered real-time streaming with Event Hubs and Stream Analytics. Latency fell from <strong>30 minutes to under 5</strong>, enabling live sales tracking and anomaly detection.</li>
+              <li>Optimized Star/Snowflake schemas with partitioning and indexing, cutting complex query runtimes by <strong>45%</strong>.</li>
+              <li>Rolled out Azure Purview for governance and cataloguing, improving audit readiness by <strong>25%</strong>.</li>
+              <li>Shortened release cycles by <strong>25%</strong> with Azure DevOps CI/CD while holding <strong>99%+</strong> pipeline reliability.</li>
+            </ul>
+            <ul class="tags"><li>ADF</li><li>Databricks</li><li>PySpark</li><li>Synapse</li><li>ADLS</li><li>Event Hubs</li><li>Purview</li><li>Power BI</li></ul>
+          </article>
+
+          <article class="run-panel" role="tabpanel" id="rp-cvs" aria-labelledby="rt-cvs" hidden>
+            <header class="run-head">
+              <div class="run-id">
+                <span class="logo-tile lg"><img src="assets/logos/cvs.svg" alt="CVS Health logo" width="34" height="34" /></span>
+                <div>
+                  <h3>Cloud Data Engineer</h3>
+                  <p class="run-sub">CVS Health · <span class="mono">Jan 2023 – Feb 2024</span></p>
+                </div>
+              </div>
+              <span class="cloud-chip gcp mono">GCP</span>
+            </header>
+            <ul class="points">
+              <li>Built ETL/ELT on Dataflow, Dataproc and Apache Beam that unifies <strong>15+ healthcare systems</strong> into BigQuery, reducing integration time by <strong>60%</strong>.</li>
+              <li>Processed <strong>10TB+ daily</strong> with PySpark on Dataproc. Partitioning and clustering made BigQuery <strong>70% faster</strong> and cut compute cost by <strong>30%</strong>.</li>
+              <li>Automated workflows with Cloud Composer (Airflow): reliability rose <strong>40%</strong> and <strong>25+ hours</strong> a week of manual work went away.</li>
+              <li>Curated <strong>200+ BigQuery datasets</strong> for population-health modeling, halving time-to-insight for data science teams.</li>
+              <li>Ran geospatial analysis across 5 regions that made clinical-trial site selection <strong>20% more efficient</strong>.</li>
+            </ul>
+            <ul class="tags"><li>BigQuery</li><li>Dataflow</li><li>Dataproc</li><li>Apache Beam</li><li>Cloud Composer</li><li>Looker</li><li>Tableau</li></ul>
+          </article>
+
+          <article class="run-panel" role="tabpanel" id="rp-wipro" aria-labelledby="rt-wipro" hidden>
+            <header class="run-head">
+              <div class="run-id">
+                <span class="logo-tile lg"><img src="assets/logos/wipro.png" alt="Wipro logo" width="40" height="31" /></span>
+                <div>
+                  <h3>Data Engineer</h3>
+                  <p class="run-sub">Wipro · <span class="mono">Apr 2020 – Aug 2022</span></p>
+                </div>
+              </div>
+              <span class="cloud-chip aws mono">AWS</span>
+            </header>
+            <ul class="points">
+              <li>Designed and deployed an Amazon Redshift warehouse that consolidates <strong>5TB+</strong> of multi-source data, reducing decision latency by <strong>40%</strong>.</li>
+              <li>Built ETL with Glue, Lambda and EMR in Python that ingests <strong>10M+ records daily</strong> with <strong>45% faster</strong> ingestion.</li>
+              <li>Tuned dimensional models and SQL: queries got <strong>50% faster</strong>, storage cost fell <strong>20%</strong>, and reports for 100+ global users dropped from hours to <strong>under 20 minutes</strong>.</li>
+              <li>Kept <strong>99.9% uptime</strong> with CloudWatch, CloudTrail and IAM, plus lineage tracking in the Glue Data Catalog.</li>
+            </ul>
+            <ul class="tags"><li>Redshift</li><li>Glue</li><li>EMR</li><li>Lambda</li><li>S3</li><li>Python</li><li>Tableau</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section id="stack" class="section container">
+      <header class="section-head">
+        <p class="section-tag mono">04 · SCHEMA</p>
+        <h2>Tech stack</h2>
+        <p class="section-sub">My toolkit, organized as tables.</p>
+      </header>
+
+      <div class="schema-grid">
+        <div class="tbl">
+          <p class="tbl-head mono"><span class="tbl-icon">▦</span>languages<span class="rows">6 rows</span></p>
+          <ul class="mono"><li>python <em>primary</em></li><li>sql <em>primary</em></li><li>pyspark <em>primary</em></li><li>scala</li><li>java</li><li>bash</li></ul>
+        </div>
+        <div class="tbl">
+          <p class="tbl-head mono"><span class="tbl-icon">▦</span>processing<span class="rows">6 rows</span></p>
+          <ul class="mono"><li>apache_spark</li><li>spark_sql</li><li>databricks</li><li>apache_beam</li><li>apache_airflow</li><li>hadoop</li></ul>
+        </div>
+        <div class="tbl">
+          <p class="tbl-head mono"><span class="tbl-icon az">▦</span>azure<span class="rows">7 rows</span></p>
+          <ul class="mono"><li>data_factory</li><li>synapse_analytics</li><li>data_lake_gen2</li><li>event_hubs</li><li>stream_analytics</li><li>purview</li><li>functions</li></ul>
+        </div>
+        <div class="tbl">
+          <p class="tbl-head mono"><span class="tbl-icon gc">▦</span>gcp<span class="rows">5 rows</span></p>
+          <ul class="mono"><li>bigquery</li><li>dataflow</li><li>dataproc</li><li>cloud_composer</li><li>cloud_storage</li></ul>
+        </div>
+        <div class="tbl">
+          <p class="tbl-head mono"><span class="tbl-icon aw">▦</span>aws<span class="rows">7 rows</span></p>
+          <ul class="mono"><li>s3</li><li>redshift</li><li>glue</li><li>emr</li><li>lambda</li><li>rds</li><li>cloudwatch</li></ul>
+        </div>
+        <div class="tbl">
+          <p class="tbl-head mono"><span class="tbl-icon">▦</span>warehouses_dbs<span class="rows">7 rows</span></p>
+          <ul class="mono"><li>snowflake</li><li>postgresql</li><li>sql_server</li><li>oracle</li><li>mongodb</li><li>cassandra</li><li>bigtable</li></ul>
+        </div>
+        <div class="tbl">
+          <p class="tbl-head mono"><span class="tbl-icon">▦</span>modeling<span class="rows">5 rows</span></p>
+          <ul class="mono"><li>star_schema</li><li>snowflake_schema</li><li>lakehouse</li><li>data_lineage</li><li>metadata_mgmt</li></ul>
+        </div>
+        <div class="tbl">
+          <p class="tbl-head mono"><span class="tbl-icon">▦</span>bi_and_etl<span class="rows">6 rows</span></p>
+          <ul class="mono"><li>power_bi</li><li>tableau</li><li>looker</li><li>informatica</li><li>talend</li><li>ssis</li></ul>
+        </div>
+        <div class="tbl">
+          <p class="tbl-head mono"><span class="tbl-icon">▦</span>devops<span class="rows">6 rows</span></p>
+          <ul class="mono"><li>git</li><li>azure_devops</li><li>github_actions</li><li>docker</li><li>kubernetes</li><li>terraform</li></ul>
+        </div>
+      </div>
+
+      <div class="edu">
+        <span class="logo-tile lg"><img src="assets/logos/bridgeport.png" alt="University of Bridgeport logo" width="32" height="32" /></span>
+        <div>
+          <p class="edu-title">M.S. Computer Science</p>
+          <p class="edu-sub">University of Bridgeport · Bridgeport, CT</p>
+        </div>
+        <span class="mono edu-date">Aug 2022 – Dec 2023</span>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section container">
+      <div class="contact-card">
+        <div class="contact-intro">
+          <p class="section-tag mono">05 · CONNECT</p>
+          <p class="query mono" aria-hidden="true">
+            <span class="kw">INSERT INTO</span> messages<br />
+            <span class="kw">VALUES</span> (<span class="str">'your next project'</span>);
+          </p>
+          <h2>Let's build your next data platform.</h2>
+          <p class="section-sub">I'm open to Senior Data Engineer roles, contract work and collaborations. Send a message and I'll get back to you within a day.</p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="cl-label mono">email</span>
+              <span class="cl-row">
+                <a href="mailto:nampallysaiteja@gmail.com">nampallysaiteja@gmail.com</a>
+                <button class="copy-email mini-btn mono" data-email="nampallysaiteja@gmail.com">copy</button>
+              </span>
+            </li>
+            <li>
+              <span class="cl-label mono">linkedin</span>
+              <a href="https://www.linkedin.com/in/saiteja0807/" target="_blank" rel="noopener">linkedin.com/in/saiteja0807 ↗</a>
+            </li>
+            <li>
+              <span class="cl-label mono">résumé</span>
+              <a href="Saiteja_Nampally_Resume.pdf" download="Saiteja_Nampally_Resume.pdf">Saiteja_Nampally_Resume.pdf ↓</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Netlify Forms: submissions appear in Netlify → your site → Forms → "contact" -->
+        <form class="contact-form" name="contact" method="POST" action="/thanks.html"
+              data-netlify="true" netlify-honeypot="company_website" novalidate>
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hp" aria-hidden="true">
+            <label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+          </p>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Jane Smith" />
+              <p class="field-error" id="f-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="jane@company.com" />
+              <p class="field-error" id="f-email-err"></p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="f-company">Company <span class="opt">(optional)</span></label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="120" placeholder="Acme Inc." />
+            </div>
+            <div class="field">
+              <label for="f-reason">Reaching out about</label>
+              <select id="f-reason" name="reason">
+                <option>Full-time role</option>
+                <option>Contract / freelance</option>
+                <option>Collaboration</option>
+                <option>Just saying hi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="f-message" name="message" rows="5" required minlength="10" maxlength="3000" placeholder="Tell me about the role, team or project…"></textarea>
+            <p class="field-error" id="f-message-err"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn">
+            <span class="btn-label">Send message</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="form-success" hidden tabindex="-1">
+          <span class="success-icon" aria-hidden="true">✓</span>
+          <h3>Message sent</h3>
+          <p>Thanks for reaching out. I'll reply to <strong class="success-email"></strong> soon.</p>
+          <p class="mono success-log">INSERT 0 1 · status=delivered</p>
+          <button type="button" class="btn btn-ghost send-another">Send another message</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner mono">
+      <span>© <span id="year">2026</span> Saiteja Nampally</span>
+      <span class="dim">status: <span class="ok">all pipelines healthy</span></span>
+    </div>
+  </footer>
+
+  <div class="toast mono" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
